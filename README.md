@@ -4,7 +4,7 @@ A single-owner Streamlit app for Ontario clinic work, employment income, expense
 
 ## Run on your computer
 
-From the repository root with Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run `uv run --locked python launch.py`. With an existing environment you can run `.venv/bin/python launch.py` directly on Linux or macOS. The launcher opens [Clinic Hours](http://127.0.0.1:8501), applies database migrations and checks for invoice drafts every hour. Stop it with Ctrl+C.
+From the repository root with Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run `uv run --locked python launch.py`. With an existing environment you can run `.venv/bin/python launch.py` directly on Linux or macOS. The launcher serves [Clinic Hours](http://127.0.0.1:8501), applies database migrations and checks for invoice drafts every hour. Stop it with Ctrl+C.
 
 Local mode is for one trusted computer. It binds to the loopback interface and has no sign-in. Anyone able to access that interface can read the records. Keep the server private. For phone access see [Hosted setup](system-design/hosting.md).
 

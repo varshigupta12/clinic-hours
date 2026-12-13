@@ -16,5 +16,5 @@ if __name__ == "__main__":
     os.umask(0o077)
     command.upgrade(Config("alembic.ini"), "head")
     Thread(target=scheduler.run, daemon=True).start()
-    sys.argv = ["streamlit", "run", "app.py", "--server.address=127.0.0.1", "--server.headless=false"]
+    sys.argv = ["streamlit", "run", "app.py", "--server.address=127.0.0.1", "--server.headless=true"]
     main()
