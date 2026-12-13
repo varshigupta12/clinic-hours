@@ -1,0 +1,34 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: example
+          POSTGRES_DB: clinic_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.15"
+      - run: uv sync --locked --python 3.12
+      - run: uv run ruff check . && uv run ruff format --check . && uv run pyright
+      - run: uv run pytest -q --cov=clinic_hours
+      - name: Check PostgreSQL schema and invoice job
+        env:
+          DATABASE_URL: postgresql://postgres:example@localhost:5432/clinic_test
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run python -m clinic_hours.invoicing
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run python tests/browser_walkthrough.py

@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!uv.lock
+!clinic_hours/
+!clinic_hours/*.py
+!migrations/
+!migrations/**
+!.streamlit/
+!.streamlit/config.toml
+!app.py
+!alembic.ini
+.streamlit/secrets.toml
+**/__pycache__
